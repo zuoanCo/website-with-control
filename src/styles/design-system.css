@@ -1,0 +1,93 @@
+/* 
+ * Figma Design System Tokens - Serenity Innovations (Restored)
+ * Theme: Light, Elegant, Modern + Tradition
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* --- Color Palette (Serenity Light Theme) --- */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F9FAFB; /* Very light gray for alternate sections */
+  --color-bg-tertiary: #F3F4F6;
+  
+  --color-text-primary: #111827; /* Deep Gray/Black */
+  --color-text-secondary: #4B5563; /* Medium Gray */
+  --color-text-tertiary: #9CA3AF; /* Light Gray */
+  
+  --color-accent-primary: #0F172A; /* Navy/Dark Slate */
+  --color-accent-secondary: #B45309; /* Bronze/Gold tint for "Tradition" */
+  --color-accent-light: #E0E7FF;
+  --color-accent-hover: #1E293B; /* Slightly lighter than primary for hover */
+
+  /* --- Ink Scale (for HomePage compatibility) --- */
+  --color-ink-900: #111827;
+  --color-ink-700: #374151;
+  
+  --color-border: #E5E7EB;
+  
+  /* --- Typography --- */
+  --font-serif: "Noto Serif SC", serif; /* For Headings */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; /* For Body */
+  
+  /* --- Spacing --- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-section: 96px;
+
+  /* --- Shadows --- */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  
+  /* --- Radius --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-sans);
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.text-center { text-align: center; }
+.flex-center { display: flex; align-items: center; justify-content: center; }

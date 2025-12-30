@@ -1,0 +1,40 @@
+{
+  "name": "zk-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "dev:spa": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@douyinfe/semi-icons": "^2.90.0",
+    "@douyinfe/semi-ui": "^2.90.0",
+    "@react-three/drei": "9.105.6",
+    "@react-three/fiber": "8.15.15",
+    "@reduxjs/toolkit": "^2.11.2",
+    "compression": "^1.8.1",
+    "express": "^5.2.1",
+    "framer-motion": "^12.23.26",
+    "i18next": "^25.7.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-i18next": "^16.5.0",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^6.28.0",
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@vitejs/plugin-react": "^4.0.3",
+    "eslint": "^8.45.0",
+    "eslint-plugin-react": "^7.32.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.3",
+    "vite": "^4.4.5"
+  }
+}
