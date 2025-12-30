@@ -2,59 +2,56 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
+import compression from 'compression';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const isProduction = process.env.NODE_ENV === 'production';
 
 async function createServer() {
   const app = express();
   const port = process.env.PORT || 5173;
 
-  // Create Vite server in middleware mode and configure the app type as
-  // 'custom', disabling Vite's own HTML serving logic so parent server
-  // can take control
-  const vite = await createViteServer({
-    server: { middlewareMode: true },
-    appType: 'custom'
-  });
-
-  // Use vite's connect instance as middleware. If you use your own
-  // express router (express.Router()), you should use router.use
-  app.use(vite.middlewares);
+  let vite;
+  if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
+    vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'custom'
+    });
+    app.use(vite.middlewares);
+  } else {
+    app.use(compression());
+    // Serve static files from dist (client build)
+    app.use(express.static(path.resolve(__dirname, 'dist'), { index: false }));
+  }
 
   app.use(async (req, res, next) => {
     const url = req.originalUrl;
 
     try {
-      // 1. Read index.html
-      let template = fs.readFileSync(
-        path.resolve(__dirname, 'index.html'),
-        'utf-8'
-      );
+      let template;
+      let render;
 
-      // 2. Apply Vite HTML transforms. This injects the Vite HMR client,
-      //    and also applies HTML transforms from Vite plugins, e.g. global preambles
-      //    from @vitejs/plugin-react
-      template = await vite.transformIndexHtml(url, template);
+      if (!isProduction) {
+        // Development: Read from source and use Vite transformations
+        template = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
+        template = await vite.transformIndexHtml(url, template);
+        render = (await vite.ssrLoadModule('/src/entry-server.jsx')).render;
+      } else {
+        // Production: Read from dist/index.html and use built server entry
+        template = fs.readFileSync(path.resolve(__dirname, 'dist/index.html'), 'utf-8');
+        // In production, we import the built server entry
+        // Note: You might need to adjust the path depending on your build output structure
+        render = (await import('./dist/server/entry-server.js')).render;
+      }
 
-      // 3. Load the server entry. ssrLoadModule automatically transforms
-      //    ESM source code to be usable in Node.js! There is no bundling
-      //    required, and provides efficient HMR.
-      const { render } = await vite.ssrLoadModule('/src/entry-server.jsx');
-
-      // 4. render the app HTML. This assumes entry-server.jsx's exported
-      //     `render` function calls ReactDOMServer.renderToString()
       const appHtml = render(url);
-
-      // 5. Inject the app-rendered HTML into the template.
       const html = template.replace(`<!--app-html-->`, appHtml);
 
-      // 6. Send the rendered HTML back.
       res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
     } catch (e) {
-      // If an error is caught, let Vite fix the stack trace so it maps back
-      // to your actual source code.
-      vite.ssrFixStacktrace(e);
+      !isProduction && vite.ssrFixStacktrace(e);
+      console.error(e.stack);
       next(e);
     }
   });
